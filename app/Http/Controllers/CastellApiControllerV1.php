@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Resources\CastellResource;
 use App\Models\Castell;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Validator;
 
 class CastellApiControllerV1 extends Controller
 {
@@ -36,20 +37,33 @@ class CastellApiControllerV1 extends Controller
      */
     public function store(Request $request)
     {
-        $val = $request->validate(([
+        $val = Validator::make($request->all(), (([
             'nom' => 'required',
             'pisos' => 'required|numeric|min:1',
-        ]));
+        ])));
 
+        if ($val->fails()) {
+            return response()->json($val->errors(), 422);
+        }
+        
         return Castell::create($val);
     }
+
 
     /**
      * Display the specified resource.
      */
     public function show(string $id)
     {
-        return new CastellResource(Castell::findOrFail($id));
+        $castell = Castell::find($id);
+        if (!$castell) {
+            return response()->json(
+                 ['message' => 'Castell no trobat'],
+                 404
+            );
+        }
+
+        return new CastellResource($castell);
     }
 
     /**
@@ -57,14 +71,25 @@ class CastellApiControllerV1 extends Controller
      */
     public function update(Request $request, string $id)
     {
-        $castell = Castell::findOrFail($id);
-        $val = $request->validate(([
+        $castell = Castell::find($id);
+        if (!$castell) {
+            return response()->json(
+                 ['message' => 'Castell no trobat'],
+                 404
+            );
+        }
+
+        $val = Validator::make($request->all(), (([
             'nom' => 'required',
             'pisos' => 'required|numeric|min:1',
-        ]));
+        ])));
+
+        if ($val->fails()) {
+            return response()->json($val->errors(), 422);
+        }
         $castell->update($val);
 
-        return $castell;
+        return new CastellResource($castell);
     }
 
     /**
@@ -72,7 +97,13 @@ class CastellApiControllerV1 extends Controller
      */
     public function destroy(string $id)
     {
-        $castell = Castell::findOrFail($id);
+        $castell = Castell::find($id);
+        if (!$castell) {
+            return response()->json(
+                 ['message' => 'Castell no trobat'],
+                 404
+            );
+        }
         $castell->delete();
 
         return response()->noContent();
