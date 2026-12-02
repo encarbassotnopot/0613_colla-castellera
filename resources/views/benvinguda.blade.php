@@ -11,5 +11,6 @@
     <li><a href="/gammes">Calculadora de gammes</a></li>
     <li><a href="/calendari">Calendari de diades</a></li>
     <li><a href="/castellers">Gestió i consulta de membres de la colla</a></li>
+    <li><a href="/store">Items de la botiga</a></li>
 </ul>
 @endsection

@@ -3,6 +3,7 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CalendariController;
 use App\Http\Controllers\CastellersController;
+use App\Http\Controllers\FakeStoreController;
 use App\Http\Controllers\GammesController;
 use Illuminate\Support\Facades\Route;
 
@@ -34,3 +35,5 @@ Route::middleware('auth')->group(function () {
 Route::resource('castellers', CastellersController::class)->only(['index', 'show', 'create']);
 
 Route::resource('castellers', CastellersController::class)->except(['index', 'show', 'create'])->middleware('auth');
+
+Route::get('/store', [FakeStoreController::class, 'index'])->name('store.index');

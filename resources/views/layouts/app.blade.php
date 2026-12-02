@@ -13,6 +13,7 @@
                 <a href="/calendari">Calendari de diades</a>
                 <a href="/gammes">Calculadora de gammes</a>
                 <a href="{{ route('castellers.index') }}">Gestió de colla</a>
+                <a href="/store">Botiga</a>
                 @auth
                     <a href="{{ route('castellers.create') }}">+ Nou Casteller</a>
                     <span>Hola, <strong>{{Auth::user()->name }}</strong>!</span>
