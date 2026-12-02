@@ -8,6 +8,7 @@
             <th>Preu</th>
             <th>Descripció</th>
             <th>Imatge</th>
+            <th>Categoria</th>
             <th>Puntuació</th>
         </tr>
     </thead>
