@@ -46,7 +46,7 @@ class CastellApiControllerV1 extends Controller
             return response()->json($val->errors(), 422);
         }
         
-        return Castell::create($val);
+        return Castell::create($request->all());
     }
 
 
@@ -87,7 +87,7 @@ class CastellApiControllerV1 extends Controller
         if ($val->fails()) {
             return response()->json($val->errors(), 422);
         }
-        $castell->update($val);
+        $castell->update($request->all());
 
         return new CastellResource($castell);
     }
