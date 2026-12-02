@@ -36,7 +36,12 @@ class CastellApiControllerV1 extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $val = $request->validate(([
+            'nom' => 'required',
+            'pisos' => 'required|numeric|min:1',
+        ]));
+
+        return Castell::create($val);
     }
 
     /**
@@ -52,7 +57,14 @@ class CastellApiControllerV1 extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        $castell = Castell::findOrFail($id);
+        $val = $request->validate(([
+            'nom' => 'required',
+            'pisos' => 'required|numeric|min:1',
+        ]));
+        $castell->update($val);
+
+        return $castell;
     }
 
     /**
@@ -60,6 +72,9 @@ class CastellApiControllerV1 extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        $castell = Castell::findOrFail($id);
+        $castell->delete();
+
+        return response()->noContent();
     }
 }
