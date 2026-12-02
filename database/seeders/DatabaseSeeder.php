@@ -19,6 +19,9 @@ class DatabaseSeeder extends Seeder
         $this->call([
             CastellerTableSeeder::class,
         ]);
+        $this->call([
+            CastellSeeder::class,
+        ]);
         User::factory()->create([
             'name' => 'Test User',
             'email' => 'test@example.com',
